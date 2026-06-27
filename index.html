@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Kankan Mondal — UI/UX Designer</title>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Syne:wght@700;800&display=swap"
+            rel="stylesheet"
+        />
+
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            "brand-yellow": "#E8E048",
+                            "brand-orange": "#D65C2A",
+                            "brand-cream": "#F5F0E8",
+                            "brand-dark": "#0A0A0A",
+                            "brand-gray": "#1A1A1A",
+                        },
+                        fontFamily: {
+                            display: ["Bebas Neue", "sans-serif"],
+                            heading: ["Syne", "sans-serif"],
+                            body: ["Inter", "sans-serif"],
+                        },
+                    },
+                },
+            };
+        </script>
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+
+    <body>
+        <!-- Cursor -->
+        <div id="cursor"></div>
+        <div id="cursor-ring"></div>
+
+        <!-- Loader -->
+        <div id="loader">
+            LOADING
+            <div id="loader-num">00</div>
+            <div id="loader-bar"></div>
+        </div>
+
+        <!-- ── NAV ── -->
+        <nav id="navbar">
+            <a href="#" class="nav-logo">Kankan Mondal</a>
+            <div class="nav-center">
+                Currently Web Developer<br />at
+                <a class="underline" href="https://steadfaststudio.in/"
+                    >Steadfast Studio</a
+                >
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="#works">Works</a>
+                <a href="#about">About</a>
+                <a href="#services">Service</a>
+            </div>
+            <div class="hamburger" id="hamburger" aria-label="Menu">
+                <span id="h1"></span><span id="h2"></span><span id="h3"></span>
+            </div>
+        </nav>
+
+        <!-- ── HERO ── -->
+        <section id="hero">
+            <div class="hero-bg-text" id="heroBgText">DEVELOPER</div>
+
+            <div class="hero-photo" id="heroPhoto">
+                <img
+                    src="kankan4.png"
+                    alt="Milar Strock"
+                    class="hero-photo-inner"
+                />
+            </div>
+
+            <!-- Type overlay -->
+            <div
+                class="hero-title-wrap"
+                style="position: absolute; bottom: 140px; left: 0; right: 0"
+            >
+                <div class="hero-row1" id="heroRow1">I'M A Web & App</div>
+                <div class="hero-row2" id="heroRow2">
+                    <span class="w">DEV</span><span class="y">E</span
+                    ><span class="w">LOP</span><span class="y">E</span
+                    ><span class="w">R</span>
+                </div>
+            </div>
+
+            <!-- Bottom bar -->
+            <div class="hero-bottom">
+                <p class="hero-desc" id="heroDesc">
+                    Specialized in web design & <br />development, and
+                    <br />Back-End Development.
+                </p>
+                <a href="#contact" class="cta-btn" id="ctaBtn">
+                    Let's chat
+                    <span class="cta-icon">
+                        <svg
+                            viewBox="0 0 14 14"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <path
+                                d="M2 12L12 2M12 2H5M12 2V9"
+                                stroke="#0A0A0A"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                        </svg>
+                    </span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ── MARQUEE ── -->
+        <div class="marquee-wrap" id="marqueeSection">
+            <div class="marquee-track" id="marqueeTrack">
+                <!-- items injected by JS -->
+            </div>
+        </div>
+
+        <!-- ── ABOUT ── -->
+        <section id="about">
+            <div
+                style="
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 4rem;
+                    align-items: start;
+                "
+                class="about-grid"
+            >
+                <div>
+                    <div class="section-eyebrow reveal-el">About Me</div>
+                    <h2 class="about-headline reveal-el">
+                        Fusing aesthetics & functionality for impactful design
+                    </h2>
+                </div>
+                <div>
+                    <p class="about-body reveal-el" style="margin-top: 3.5rem">
+                        I am a React.js & Next.js developer.
+                    </p>
+                    <p class="about-body reveal-el" style="margin-top: 1.2rem">
+                        I have worked with clients from different industries. I
+                        have completed projects through platforms like
+                        Freelancer and Upwork. I help businesses and individuals
+                        build websites that look good and work smoothly. I am
+                        open to working on small projects and mid-level
+                        projects. I can help with landing pages, web apps, and
+                        custom websites. If you have an idea, I can help turn it
+                        into a working product.
+                    </p>
+                    <p class="about-body reveal-el" style="margin-top: 1.2rem">
+                        I am open to working on small projects and mid-level
+                        projects. I can help with landing pages, web apps, and
+                        custom websites. If you have an idea, I can help turn it
+                        into a working product.
+                    </p>
+                </div>
+            </div>
+
+            <div class="stats-strip">
+                <div class="stat reveal-el">
+                    <div class="stat-num" id="cnt1">0+</div>
+                    <div class="stat-label">Projects Delivered</div>
+                </div>
+                <div class="stat reveal-el">
+                    <div class="stat-num" id="cnt2">0+</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+                <div class="stat reveal-el">
+                    <div class="stat-num" id="cnt3">0+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat reveal-el">
+                    <div class="stat-num" id="cnt4">0%</div>
+                    <div class="stat-label">Client Satisfaction</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── WORKS ── -->
+        <section id="works">
+            <div
+                style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-end;
+                "
+            >
+                <div>
+                    <div class="section-eyebrow reveal-el">Selected Work</div>
+                    <h2
+                        style="
+                            font-family: &quot;Syne&quot;, sans-serif;
+                            font-weight: 700;
+                            font-size: clamp(2rem, 4vw, 3.4rem);
+                            line-height: 1.05;
+                        "
+                        class="reveal-el"
+                    >
+                        Recent projects &<br />case studies
+                    </h2>
+                </div>
+                <a
+                    href="#"
+                    style="
+                        font-size: 0.82rem;
+                        color: rgba(255, 255, 255, 0.4);
+                        text-decoration: none;
+                        letter-spacing: 0.06em;
+                        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+                        padding-bottom: 2px;
+                        transition: color 0.2s;
+                    "
+                    class="reveal-el"
+                    >View All →</a
+                >
+            </div>
+
+            <div class="works-grid">
+                <a
+                    href="https://bangalirstreetfood.com/"
+                    target="_blank"
+                    class="work-card wc-1 reveal-el"
+                    style="grid-row: span 1"
+                >
+                    <div class="work-card-bg"></div>
+                    <div class="work-card-inner">
+                        <div class="work-card-title">Bangalir Street Food</div>
+                        <div class="work-card-tag">
+                            Full-Stack · Web App · 2026
+                        </div>
+                    </div>
+                </a>
+                <a
+                    href="https://www.thegrandkalimpong.in/"
+                    target="_blank"
+                    class="work-card wc-2 reveal-el"
+                >
+                    <div class="work-card-bg"></div>
+                    <div class="work-card-inner">
+                        <div class="work-card-title">Grand Kalimpong</div>
+                        <div class="work-card-tag">
+                            Front-End · UI & Development · 2025
+                        </div>
+                    </div>
+                </a>
+                <!-- <div class="work-card wc-3 reveal-el" style="grid-column:span 1;">
+        <div class="work-card-bg"></div>
+        <div class="work-card-inner">
+          <div class="work-card-title">Pulse Health App</div>
+          <div class="work-card-tag">Mobile UI · UX Research · 2025</div>
+        </div>
+      </div> -->
+            </div>
+        </section>
+
+        <!-- ── SERVICES ── -->
+        <section id="services">
+            <div>
+                <div class="section-eyebrow reveal-el">What I Do</div>
+                <h2
+                    style="
+                        font-family: &quot;Syne&quot;, sans-serif;
+                        font-weight: 700;
+                        font-size: clamp(2rem, 4vw, 3.4rem);
+                        line-height: 1.05;
+                    "
+                    class="reveal-el"
+                >
+                    End-to-end design<br />from idea to launch
+                </h2>
+            </div>
+
+            <div class="services-list">
+                <div class="service-item reveal-el">
+                    <div>
+                        <div class="service-name">Full-Stack Development</div>
+                        <div class="service-tag">Next.js · Express · SQL</div>
+                    </div>
+                    <div class="service-arrow">
+                        <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 14 14"
+                            fill="none"
+                        >
+                            <path
+                                d="M2 12L12 2M12 2H5M12 2V9"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                stroke-linecap="round"
+                            />
+                        </svg>
+                    </div>
+                </div>
+                <div class="service-item reveal-el">
+                    <div>
+                        <div class="service-name">App Development</div>
+                        <div class="service-tag">
+                            Cross Platform · React Native
+                        </div>
+                    </div>
+                    <div class="service-arrow">
+                        <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 14 14"
+                            fill="none"
+                        >
+                            <path
+                                d="M2 12L12 2M12 2H5M12 2V9"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                stroke-linecap="round"
+                            />
+                        </svg>
+                    </div>
+                </div>
+                <div class="service-item reveal-el">
+                    <div>
+                        <div class="service-name">UI/UX Design</div>
+                        <div class="service-tag">
+                            Research · Wireframing · Prototyping
+                        </div>
+                    </div>
+                    <div class="service-arrow">
+                        <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 14 14"
+                            fill="none"
+                        >
+                            <path
+                                d="M2 12L12 2M12 2H5M12 2V9"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                stroke-linecap="round"
+                            />
+                        </svg>
+                    </div>
+                </div>
+                <div class="service-item reveal-el">
+                    <div>
+                        <div class="service-name">Shopify Development</div>
+                        <div class="service-tag">
+                            Store Setup · Theme · Payment Gateway
+                        </div>
+                    </div>
+                    <div class="service-arrow">
+                        <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 14 14"
+                            fill="none"
+                        >
+                            <path
+                                d="M2 12L12 2M12 2H5M12 2V9"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                stroke-linecap="round"
+                            />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── CONTACT ── -->
+        <section id="contact">
+            <div class="contact-bg-text">LET'S TALK</div>
+            <div
+                class="section-eyebrow"
+                style="color: rgba(255, 255, 255, 0.3)"
+                class="reveal-el"
+            >
+                Get In Touch
+            </div>
+            <h2 class="contact-headline reveal-el">
+                Have a project<br />in <span>mind?</span>
+            </h2>
+            <p class="contact-sub reveal-el">
+                Whether it's a new product, a redesign, or just an idea — I'd
+                love to hear about it. Let's make something remarkable.
+            </p>
+            <div style="margin-top: 2.5rem" class="reveal-el">
+                <a
+                    href="mailto:mkankan538@gmail.com"
+                    class="cta-btn"
+                    style="display: inline-flex; font-size: 0.95rem"
+                >
+                    mkankan538@gmail.com
+                    <span class="cta-icon">
+                        <svg viewBox="0 0 14 14" fill="none">
+                            <path
+                                d="M2 12L12 2M12 2H5M12 2V9"
+                                stroke="#0A0A0A"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                        </svg>
+                    </span>
+                </a>
+            </div>
+            <div class="social-links reveal-el">
+                <a
+                    href="https://www.linkedin.com/in/kankan-mondal/"
+                    class="social-link"
+                    >LinkedIn</a
+                >
+                <a href="https://x.com/KMondal1542" class="social-link"
+                    >Twitter</a
+                >
+                <a href="https://github.com/kankanmondal22" class="social-link"
+                    >Github</a
+                >
+            </div>
+        </section>
+
+        <footer>
+            <span>© 2026 Kankan Mondal</span>
+            <span style="color: rgba(255, 255, 255, 0.12)"
+                >Designed & Built with ♥</span
+            >
+            <span>Based in Kolkata, IN</span>
+        </footer>
+        <script src="script.js"></script>
+    </body>
+</html>
