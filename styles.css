@@ -157,6 +157,7 @@
       padding: 0 4%;
       padding-bottom: 2.5rem;
       pointer-events: none;
+      bottom: 140px;
     }
     .hero-row1 {
       font-family: 'Bebas Neue', sans-serif;
@@ -450,7 +451,17 @@
       #cursor, #cursor-ring { display: none; }
       .service-item:hover { margin: 0; padding-left: 0; padding-right: 0; }
       .social-links { flex-wrap: wrap; }
+        #hero { min-height: 60svh;}
+        .hero-title-wrap{bottom: 250px;}
     }
+    @media(min-width: 769px) and (max-width: 1024px) {
+      .hero-bg-text {
+        top: 20%;
+        left: 80%;
+      }
+      #hero { min-height: 80svh; }
+    }
+     
 
     /* ── Loader ── */
     #loader {
